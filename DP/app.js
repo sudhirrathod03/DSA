@@ -17,12 +17,43 @@ function fibonacci(n, dp) {
     return n;
   }
 
-  if(dp[n] !== 0){
+  if (dp[n] !== 0) {
     return dp[n];
   }
 
-  dp[n] =  fibonacci(n - 1, dp) + fibonacci(n - 2,dp);
-  return dp[n]
+  dp[n] = fibonacci(n - 1, dp) + fibonacci(n - 2, dp);
+  return dp[n];
 }
 
-console.log(fibonacci(n, dp));
+function tribonaccitri(n, dp) {
+  if (n == 0) {
+    return 0;
+  }
+  if (n <= 2) {
+    return 1;
+  }
+
+  if (dp[n] !== 0) {
+    return dp[n];
+  }
+  dp[n] = tribonaccitri(n - 1, dp) + tribonaccitri(n - 2, dp) + tribonaccitri(n - 3, dp);
+  return dp[n];
+}
+
+function tribonacciTabulation(n){
+
+  let dp = Array.from({length:n+1})
+  dp[0] = 0;
+  dp[1] = 1;
+  dp[2] = 1;
+
+  for(let i=3;i<=n;i++){
+    dp[i] = dp[i-1] + dp[i-2] + dp[i-3];
+  }
+  console.log(dp[n]);
+  
+
+
+}
+
+tribonacciTabulation(5)
