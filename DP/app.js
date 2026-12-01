@@ -67,3 +67,17 @@ var minCostClimbingStairs = function(cost) {
 
     return Math.min(cost[0], cost[1]);    
 };
+function maxMoney(nums, idx, dp) {
+    if (idx >= nums.length) {
+        return 0;
+    }
+    if (dp[idx] !== -1) {
+        return dp[idx];
+    }
+    
+    const rob = nums[idx] + maxMoney(nums, idx + 2, dp);
+    const skip = maxMoney(nums, idx + 1, dp);
+    
+    return dp[idx] = Math.max(rob, skip);
+}
+
